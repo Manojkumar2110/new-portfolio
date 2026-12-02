@@ -970,7 +970,7 @@ const CSS = `
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 12px 14px 16px;
+    padding: 10px 14px 14px;
   }
   .dsh-arc {
     width: 195%;
@@ -993,16 +993,16 @@ const CSS = `
   }
   .dsh-rail {
     left: 10px;
-    top: 128px;
-    height: 86px;
+    top: 76px;
+    height: 84px;
   }
-  .dsh-pager { left: 18px; top: 128px; }
+  .dsh-pager { left: 18px; top: 76px; }
   .dsh-plates {
     position: relative;
     left: auto;
     top: auto;
-    width: min(46vw, 24svh);
-    height: min(46vw, 24svh);
+    width: min(39vw, 18.5svh);
+    height: min(39vw, 18.5svh);
     margin-top: 2px;
   }
   .dsh-orbit > .dsh-plate-media { width: 100%; height: 100%; }
@@ -1011,19 +1011,42 @@ const CSS = `
     left: auto;
     top: auto;
     width: 100%;
-    height: 104px;
-    margin-top: 6px;
+    height: auto;
+    display: grid;
+    margin-top: 8px;
+    margin-bottom: 10px;
   }
   .dsh-hd {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    min-width: 0;
     text-align: center;
-    transform: scale(0.74);
-    transform-origin: 50% 0;
+    transform: none;
+  }
+  .dsh-eye {
+    font-size: 9.5px;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    margin: 0 0 4px;
+  }
+  .dsh-t1 {
+    font-size: clamp(20px, 7cqw, 34px) !important;
+    line-height: 1.02;
+    margin-top: 2px;
+  }
+  .dsh-t2 {
+    font-size: clamp(24px, 8.2cqw, 40px) !important;
+    line-height: 1.02;
+    margin-top: 2px;
   }
   .dsh-acts {
     position: relative;
     left: auto;
     top: auto;
-    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
     margin-top: 2px;
   }
   .dsh-card {
@@ -1032,15 +1055,21 @@ const CSS = `
     top: auto;
     width: 100%;
     max-width: 400px;
-    padding: 14px 16px 16px;
+    padding: 12px 14px 12px;
     margin-top: 10px;
   }
-  .dsh-tabs { margin-bottom: 10px; }
-  .dsh-rate { margin-bottom: 10px; }
-  .dsh-badge { min-width: 60px; padding: 7px 12px; gap: 4px; }
-  .dsh-num { font-size: 22px; }
-  .dsh-desc, .dsh-ing { min-height: 44px; }
-  .dsh-react { margin-top: 12px; }
+  .dsh-tabs { margin-bottom: 8px; }
+  .dsh-rate { margin-bottom: 8px; }
+  .dsh-badge { min-width: 58px; padding: 6px 10px; gap: 3px; }
+  .dsh-num { font-size: 20px; }
+  .dsh-chef { font-size: 15px; }
+  .dsh-kit { margin: 3px 0 8px; }
+  .dsh-desc { font-size: 11.5px; line-height: 1.38; min-height: 38px; }
+  .dsh-ing { min-height: 38px; }
+  .dsh-react { margin-top: 10px; }
+  .dsh-popover { top: 56px; right: 14px; }
+  .dsh-drawer { padding: 16px; border-radius: 16px; }
+  .dsh-drawer-title { font-size: 20px; }
   .dsh-strip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

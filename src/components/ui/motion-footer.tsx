@@ -159,13 +159,15 @@ const FOOTER_STYLES = `
   color: transparent;
 }
 
-@media (max-height: 550px), (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (max-height: 550px), (prefers-reduced-motion: reduce) {
   .cf-curtain-shell {
     height: auto;
     clip-path: none;
   }
   .cf-curtain-panel {
-    position: static;
+    position: relative;
+    bottom: auto;
+    left: auto;
     height: auto;
     min-height: 480px;
   }
@@ -482,7 +484,7 @@ export function CinematicFooter({
         </div>
 
         {/* Center Editorial CTA Dock & Magnetic Pills */}
-        <div className="relative z-20 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-4 py-4 text-center sm:px-6">
+        <div className="relative z-20 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-4 py-8 text-center sm:px-6 md:py-4">
           {/* Eyebrow */}
           {eyebrow ? (
             <div className="cf-stagger-item mb-3 inline-flex items-center gap-2 rounded-full border border-[rgb(23_20_18_/_0.14)] bg-[#fbf9f5] px-3.5 py-1 shadow-xs sm:mb-4">
@@ -588,10 +590,10 @@ export function CinematicFooter({
 
         {/* Giant Editorial Wordmark Backdrop */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-10 z-[1] flex justify-center overflow-hidden select-none sm:bottom-8"
+          className="pointer-events-none relative z-[1] -mb-1 flex justify-center overflow-hidden px-4 pt-1 select-none md:absolute md:inset-x-0 md:bottom-8 md:mb-0 md:px-0 md:pt-0"
           aria-hidden="true"
         >
-          <p className="cf-watermark-text font-[family-name:var(--font-inter)] text-[clamp(4.75rem,21vw,15rem)] font-black leading-[0.8] tracking-[-0.06em] uppercase">
+          <p className="cf-watermark-text font-[family-name:var(--font-inter)] text-[clamp(4.25rem,20vw,15rem)] font-black leading-[0.8] tracking-[-0.06em] uppercase">
             {brandWatermark}
             <span className="text-[rgb(255_72_41_/_0.18)]">.</span>
           </p>
@@ -599,8 +601,8 @@ export function CinematicFooter({
 
         {/* Bottom Meta Bar */}
         <div className="relative z-20 border-t border-[rgb(23_20_18_/_0.11)] bg-[rgb(251_249_245_/_0.58)] backdrop-blur-sm">
-          <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-10">
-            <div className="cf-stagger-item flex items-center gap-2.5">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 text-center sm:px-6 md:flex-row md:flex-wrap md:text-left lg:px-10">
+            <div className="cf-stagger-item flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 md:justify-start">
               <span className="font-[family-name:var(--font-inter)] text-xs font-black tracking-[-0.04em] text-[#171412] uppercase sm:text-sm">
                 {brandMark}
                 <span className="text-[#ff4829]">.</span>
@@ -613,7 +615,7 @@ export function CinematicFooter({
               </p>
             </div>
 
-            <div className="cf-stagger-item hidden items-center gap-1.5 rounded-full border border-[rgb(23_20_18_/_0.11)] bg-[#fbf9f5] px-3.5 py-1 md:inline-flex">
+            <div className="cf-stagger-item inline-flex items-center gap-1.5 rounded-full border border-[rgb(23_20_18_/_0.11)] bg-[#fbf9f5] px-3.5 py-1">
               <span className="font-[family-name:var(--font-figtree)] text-xs font-medium text-[#77716e]">
                 Crafted with
               </span>
@@ -625,7 +627,7 @@ export function CinematicFooter({
               </span>
             </div>
 
-            <div className="cf-stagger-item flex items-center">
+            <div className="cf-stagger-item flex items-center justify-center">
               <MagneticPill
                 href="#top"
                 strength={0.28}

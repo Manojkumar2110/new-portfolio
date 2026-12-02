@@ -130,44 +130,74 @@ export function ScrollMorphHero({
 
       if (phase === "scatter") {
         const s = scatterPositions[i];
-        x = s.x;
-        y = s.y;
+        x = isMobile ? s.x * 0.45 : s.x;
+        y = isMobile ? s.y * 0.6 : s.y;
         rotation = s.rotation;
-        scale = s.scale;
+        scale = isMobile ? 0.52 : s.scale;
         opacity = s.opacity;
       } else if (phase === "line") {
-        const spacing = isMobile ? 46 : 68;
-        const totalW = (total - 1) * spacing;
-        x = i * spacing - totalW / 2;
-        y = isMobile ? 20 : 12;
-        rotation = 0;
-        scale = isMobile ? 0.78 : 0.94;
-        opacity = 1;
+        if (isMobile) {
+          const cols = Math.min(total, 10);
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const rows = Math.max(1, Math.ceil(total / cols));
+          const spacing = Math.min(34, (w - 40) / Math.max(1, cols - 1));
+          const rowCards = row === rows - 1 ? total - row * cols : cols;
+          const rowW = (rowCards - 1) * spacing;
+          x = col * spacing - rowW / 2;
+          y = 58 + (row - (rows - 1) / 2) * 58;
+          rotation = 0;
+          scale = Math.min(Math.max(w / 620, 0.52), 0.64);
+          opacity = 1;
+        } else {
+          const spacing = 68;
+          const totalW = (total - 1) * spacing;
+          x = i * spacing - totalW / 2;
+          y = 12;
+          rotation = 0;
+          scale = 0.94;
+          opacity = 1;
+        }
       } else {
-        // Big full-stage circle ring scaled cleanly to viewport height & width.
+        // Mobile dedicates a clear top slot to copy and centers the ring cleanly below it.
         const circleScale = isMobile
-          ? Math.min(Math.max(minDim / 420, 0.86), 1.06)
+          ? Math.min(Math.max(Math.min(w / 530, h / 650), 0.56), 0.78)
           : Math.min(Math.max(minDim / 680, 1.06), 1.38);
         const cardHalfH = (CARD_HEIGHT * circleScale) / 2;
-        const maxSafeVertR = Math.max(125, (h - 76) / 2 - cardHalfH);
-        const maxSafeHorizR = Math.max(125, (w - 32) / 2 - cardHalfH);
-        const circleRadius = isMobile
-          ? Math.min(maxSafeVertR, maxSafeHorizR, 210)
-          : Math.min(maxSafeVertR, maxSafeHorizR, 410);
+
+        let circleRadius: number;
+        let circleOffsetY: number;
+
+        if (isMobile) {
+          const headerClearance = h < 560 ? 116 : 154;
+          const bottomPad = 20;
+          const availableH = Math.max(180, h - headerClearance - bottomPad);
+          circleOffsetY = headerClearance + availableH / 2 - h / 2;
+          const maxSafeVertR = Math.max(78, availableH / 2 - cardHalfH);
+          const maxSafeHorizR = Math.max(78, (w - 28) / 2 - cardHalfH);
+          circleRadius = Math.min(maxSafeVertR, maxSafeHorizR, 178);
+        } else {
+          circleOffsetY = 14;
+          const maxSafeVertR = Math.max(125, (h - 76) / 2 - cardHalfH);
+          const maxSafeHorizR = Math.max(125, (w - 32) / 2 - cardHalfH);
+          circleRadius = Math.min(maxSafeVertR, maxSafeHorizR, 410);
+        }
 
         const circleAngle = (i / total) * 360;
         const circleRad = (circleAngle * Math.PI) / 180;
         const cx = Math.cos(circleRad) * circleRadius;
-        const cy = Math.sin(circleRad) * circleRadius + (isMobile ? 16 : 14);
+        const cy = Math.sin(circleRad) * circleRadius + circleOffsetY;
         const cRot = circleAngle + 90;
 
-        // Bottom convex rainbow arch calibrated below top editorial headline.
+        // Bottom convex rainbow arch calibrated cleanly below editorial header.
         const baseRadius = Math.min(w, h * 1.45);
-        const arcRadius = baseRadius * (isMobile ? 1.32 : 1.12);
-        const arcApexY = h * (isMobile ? 0.14 : 0.13);
+        const arcRadius = isMobile
+          ? Math.max(w * 0.94, 320)
+          : baseRadius * 1.12;
+        const arcApexY = isMobile ? Math.max(36, h * 0.05) : h * 0.13;
         const arcCenterY = arcApexY + arcRadius;
 
-        const spreadAngle = isMobile ? 92 : 122;
+        const spreadAngle = isMobile ? 106 : 122;
         const startAngle = -90 - spreadAngle / 2;
         const step = total > 1 ? spreadAngle / (total - 1) : 0;
         const maxSweep = spreadAngle * 0.78;
@@ -175,7 +205,11 @@ export function ScrollMorphHero({
 
         const curAngle = startAngle + i * step + boundedRot;
         const arcRad = (curAngle * Math.PI) / 180;
-        const arcScale = isMobile ? 1.24 : w < 1100 ? 1.48 : 1.72;
+        const arcScale = isMobile
+          ? Math.min(Math.max(w / 345, 0.96), 1.2)
+          : w < 1100
+            ? 1.48
+            : 1.72;
 
         const ax = Math.cos(arcRad) * arcRadius + parallax;
         const ay = Math.sin(arcRad) * arcRadius + arcCenterY;
@@ -368,7 +402,7 @@ export function ScrollMorphHero({
 
         {/* Top drafting header pill */}
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto flex w-full max-w-[1440px] items-center px-4 pt-5 sm:px-6 lg:px-10 ${
+          className={`pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto flex w-full max-w-[1440px] items-center px-4 pt-4 sm:px-6 md:pt-5 lg:px-10 ${
             eyebrow ? "justify-between" : "justify-end"
           }`}
         >
@@ -383,18 +417,18 @@ export function ScrollMorphHero({
           </span>
         </div>
 
-        {/* Center Circle Intro Copy (fades out cleanly as morph progresses) */}
+        {/* Intro Copy: pinned cleanly above ring on mobile, centered inside ring on desktop */}
         <motion.div
           style={{ opacity: introPhase === "circle" ? introOpacity : 0 }}
-          className="pointer-events-none absolute top-1/2 z-10 flex max-w-xs -translate-y-[44%] flex-col items-center px-4 text-center transition-opacity duration-500 sm:max-w-lg"
+          className="pointer-events-none absolute top-[54px] z-10 flex w-full max-w-[336px] flex-col items-center px-4 text-center transition-opacity duration-500 sm:max-w-md md:top-1/2 md:max-w-lg md:-translate-y-[44%]"
         >
           <h2
             id={`${id}-heading`}
-            className="font-[family-name:var(--font-figtree)] text-2xl font-semibold tracking-[-0.03em] text-[#171412] sm:text-3xl lg:text-4xl"
+            className="font-[family-name:var(--font-figtree)] text-[21px] leading-[1.16] font-semibold tracking-[-0.03em] text-[#171412] sm:text-3xl lg:text-4xl"
           >
             {introTitle}
           </h2>
-          <p className="mt-3 font-[family-name:var(--font-ibm-plex-mono)] text-[10px] tracking-[0.18em] text-[#ff4829] uppercase">
+          <p className="mt-2 font-[family-name:var(--font-ibm-plex-mono)] text-[9.5px] tracking-[0.13em] text-[#ff4829] uppercase md:mt-3 md:text-[10px] md:tracking-[0.18em]">
             {introHint}
           </p>
         </motion.div>
@@ -405,12 +439,12 @@ export function ScrollMorphHero({
             opacity: introPhase === "circle" ? arcOpacity : 0,
             y: arcY,
           }}
-          className="pointer-events-none absolute top-[11%] z-10 flex max-w-xl flex-col items-center px-4 text-center sm:top-[12%]"
+          className="pointer-events-none absolute top-[54px] z-10 flex w-full max-w-sm flex-col items-center px-4 text-center sm:max-w-md md:top-[12%] md:max-w-xl"
         >
-          <h3 className="font-[family-name:var(--font-figtree)] text-2xl font-semibold tracking-[-0.03em] text-[#171412] sm:text-4xl lg:text-5xl">
+          <h3 className="font-[family-name:var(--font-figtree)] text-[22px] leading-[1.15] font-semibold tracking-[-0.03em] text-[#171412] sm:text-4xl lg:text-5xl">
             {arcTitle}
           </h3>
-          <p className="mt-2.5 max-w-lg text-xs leading-relaxed text-[#77716e] sm:text-sm">
+          <p className="mt-2 max-w-xs text-[11.5px] leading-relaxed text-[#77716e] sm:max-w-lg sm:text-sm">
             {arcSubtitle}
           </p>
         </motion.div>
@@ -590,7 +624,11 @@ const SMH_CSS = `
   transform-style: preserve-3d;
   transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
-.smh-slot:hover .smh-inner,
+@media (hover: hover) {
+  .smh-slot:hover .smh-inner {
+    transform: rotateY(180deg);
+  }
+}
 .smh-slot:focus-visible .smh-inner {
   transform: rotateY(180deg);
 }

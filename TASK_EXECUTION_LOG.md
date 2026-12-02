@@ -2,14 +2,14 @@
 
 **Project**: Portfolio Website (Next.js + Tailwind CSS — 7 Sections)
 **Workspace**: `c:\Users\MANOJ KUMAR\Desktop\portfolio`
-**Last Updated**: `2026-12-02T14:51:00+05:30`
+**Last Updated**: `2026-12-02T15:25:30+05:30`
 **Governance Policy**: RAG Multi-Agent & Execution Governance Plugin
 
 ---
 
 ## Executive Summary
-- **Total Tasks**: 35
-- **Completed**: 35
+- **Total Tasks**: 38
+- **Completed**: 38
 - **In Progress**: 0
 - **Pending**: 0
 - **Blocked**: 0
@@ -55,6 +55,9 @@
 | `TASK-033` | Remove `06 // Engineering Spectrum` eyebrow from Section 6 | 🟢 COMPLETED | 2026-12-02 | Coordinator | `npm run lint` & scoped `tsc` passed (exit code 0) |
 | `TASK-034` | Commit (`96e2d09`) & push portfolio `main` branch to `github.com/Manojkumar2110/new-portfolio.git` | 🟢 COMPLETED | 2026-12-02 | Coordinator | `git push -u origin main` succeeded (exit code 0); `.env.local` excluded |
 | `TASK-035` | Generate custom obsidian/vermilion `M` monogram logo & set Next.js favicon / app icons | 🟢 COMPLETED | 2026-12-02 | Coordinator + Image Agent | Visual inspection passed; `tsc` & `npm run lint` exited 0 |
+| `TASK-036` | Make Section 6 (`ScrollMorphHero`) mobile-responsive while keeping desktop intact | 🟢 COMPLETED | 2026-12-02 | Coordinator | `npm run lint` & scoped `tsc` passed (exit code 0) |
+| `TASK-037` | Fix Section 3 (`DishOrbitCarousel`) mobile headline overlap and vertical card spacing | 🟢 COMPLETED | 2026-12-02 | Coordinator | `npm run lint` & scoped `tsc` passed (exit code 0) |
+| `TASK-038` | Fix Footer (`CinematicFooter`) mobile visibility (`Crafted with ♥`, `MANOJ.` watermark) & responsive meta layout | 🟢 COMPLETED | 2026-12-02 | Coordinator | `npm run lint` & scoped `tsc` passed (exit code 0) |
 
 ---
 
@@ -856,6 +859,71 @@
 
 ---
 
+### 🟢 [TASK-036]: Section 6 (`ScrollMorphHero`) Mobile-Responsive Layout & Geometry Fix
+- **Timestamp**: `2026-12-02T15:16:15+05:30`
+- **Status**: `🟢 COMPLETED`
+- **Active Skills Applied**:
+  - `pre-task-skill-analyzer`, `permission-scope-guard`, `fullstack-code-optimizer`, `hallucination-prevention`, `task-execution-tracker`, `token-optimizer`
+- **What Was Done**:
+  - Audited mobile viewport screenshot (`media_1796204550350_b3376038.png`) showing centered intro copy colliding with the inner edge of the 20-card ring and tight card sizing on narrow mobile screens (`< 768px`).
+  - Updated [scroll-morph-hero.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/scroll-morph-hero.tsx) strictly scoped to `isMobile` (`w < 768px`) / `< md:` breakpoints so desktop layout stays unchanged:
+    - Pinned intro headline/hint (`top-[54px]`) and arc title/subtitle (`top-[54px]`) into a dedicated top editorial header zone on mobile (`md:top-1/2 md:-translate-y-[44%]` & `md:top-[12%]` preserved for desktop).
+    - Replaced horizontal line overflow on mobile with a centered `10×2` card entrance formation (`phase === "line"`), scaled mobile circle cards (`0.56–0.78`), centered the ring inside the clear zone beneath the mobile header (`headerClearance` + `availableH / 2 - h / 2`), and calibrated `arcRadius`, `arcApexY`, `arcScale`, and `spreadAngle` (`106°`) for mobile scrolling.
+    - Scoped 3D card hover flip CSS inside `@media (hover: hover)` to prevent sticky hover artifacts on touch screens.
+- **Files Modified**:
+  - [src/components/ui/scroll-morph-hero.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/scroll-morph-hero.tsx)
+  - [TASK_EXECUTION_LOG.md](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/TASK_EXECUTION_LOG.md)
+- **Verification Results**:
+  - `npx --no-install tsc --noEmit --typeRoots ./node_modules/@types` -> Exit code `0` (verified after final source edit).
+  - `npm run lint` (`eslint`) -> Exit code `0` (verified after final source edit).
+- **Next Immediate Action**:
+  - Refresh Section 6 on a mobile viewport (`375px`–`430px`) to confirm crisp clearance between header copy and the 20-card ring/arch.
+
+---
+
+### 🟢 [TASK-037]: Fix Section 3 (`DishOrbitCarousel`) Mobile Headline Overlap & Card Fit
+- **Timestamp**: `2026-12-02T15:21:00+05:30`
+- **Status**: `🟢 COMPLETED`
+- **Active Skills Applied**:
+  - `pre-task-skill-analyzer`, `permission-scope-guard`, `fullstack-code-optimizer`, `hallucination-prevention`, `task-execution-tracker`, `token-optimizer`
+- **What Was Done**:
+  - Audited mobile screenshots (`media_1796204778927_45c4fced.png` & `media_1796204790542_66ded03a.png`) where **Deep dive** / **View tools** buttons overlapped the bottom of the stacked two-weight headline (`ENTERPRISE / JAVA CORE`) inside `.dsh-head`'s fixed `height: 104px` mobile container.
+  - Updated `@container (max-width: 767px)` in [dish-orbit-carousel.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/dish-orbit-carousel.tsx#L962-L1074) while leaving desktop layout unchanged:
+    - Switched `.dsh-head` to auto-expanding `display: grid; height: auto` and `.dsh-hd` to `position: relative; grid-area: 1 / 1; transform: none`, scaling `.dsh-t1` (`clamp(20px, 7cqw, 34px)`) and `.dsh-t2` (`clamp(24px, 8.2cqw, 40px)`) fluidly so action pills always sit cleanly beneath every title.
+    - Adjusted mobile `.dsh-plates` (`min(39vw, 18.5svh)`), `.dsh-rail` / `.dsh-pager` (`top: 76px`), wrapped `.dsh-acts`, compact `.dsh-card` padding/typography, `.dsh-popover`, and `.dsh-drawer` so all controls fit cleanly inside compact `100svh` mobile viewports without clipping.
+- **Files Modified**:
+  - [src/components/ui/dish-orbit-carousel.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/dish-orbit-carousel.tsx)
+  - [TASK_EXECUTION_LOG.md](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/TASK_EXECUTION_LOG.md)
+- **Verification Results**:
+  - `npx --no-install tsc --noEmit --typeRoots ./node_modules/@types` -> Exit code `0` (verified after final source edit).
+  - `npm run lint` (`eslint`) -> Exit code `0` (verified after final source edit).
+- **Next Immediate Action**:
+  - Refresh Section 3 on a mobile viewport to confirm zero button/title overlap and clean bottom card spacing.
+
+---
+
+### 🟢 [TASK-038]: Fix Footer Mobile Visibility & Responsive Meta Bar Layout
+- **Timestamp**: `2026-12-02T15:25:30+05:30`
+- **Status**: `🟢 COMPLETED`
+- **Active Skills Applied**:
+  - `pre-task-skill-analyzer`, `permission-scope-guard`, `fullstack-code-optimizer`, `hallucination-prevention`, `task-execution-tracker`, `token-optimizer`
+- **What Was Done**:
+  - Audited mobile footer screenshot (`media_1796204836481_4ccd8ee1.png`) and [motion-footer.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/motion-footer.tsx#L162-L645): identified `hidden md:inline-flex` hiding the `Crafted with ♥ Manoj Kumar` pill on mobile, fixed-height `position: fixed` curtain clipping when wrapped on narrow viewports, covered `MANOJ.` backdrop watermark behind the taller bottom bar, and awkward left-wrapped `Back to top` button.
+  - Updated [motion-footer.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/motion-footer.tsx):
+    - Added `max-width: 767px` to the `.cf-curtain-shell` / `.cf-curtain-panel` natural-flow media query (`height: auto; position: relative; clip-path: none`) while preserving desktop fixed curtain reveal (`>= 768px`).
+    - Placed the giant `MANOJ.` watermark in flow directly above the Bottom Meta Bar on mobile (`relative ... md:absolute md:inset-x-0 md:bottom-8`) so it always stays crisp and uncovered.
+    - Unhid `Crafted with ♥ Manoj Kumar` (`inline-flex`), centered the wrapped copyright/meta bar (`flex-col items-center text-center ... md:flex-row md:text-left`), and centered **Back to top** on mobile.
+- **Files Modified**:
+  - [src/components/ui/motion-footer.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/motion-footer.tsx)
+  - [TASK_EXECUTION_LOG.md](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/TASK_EXECUTION_LOG.md)
+- **Verification Results**:
+  - `npx --no-install tsc --noEmit --typeRoots ./node_modules/@types` -> Exit code `0` (verified after final source edit).
+  - `npm run lint` (`eslint`) -> Exit code `0` (verified after final source edit).
+- **Next Immediate Action**:
+  - Refresh the mobile Footer view to confirm `MANOJ.` watermark, copyright, `Crafted with ♥ Manoj Kumar`, and **Back to top** all appear cleanly without clipping.
+
+---
+
 ## 🔒 Governance & Permission Audit Trail
 - `2026-12-01T11:54:32+05:30`: Pre-Task Skill Analysis completed; gated package installation paused pending explicit user approval.
 - `2026-12-01T12:00:04+05:30`: User instructed agent to choose the best option (`Approach 3`) and set up desktop-first + mobile-responsive portfolio structure.
@@ -906,3 +974,6 @@
 - `2026-12-02T14:20:30+05:30`: Removed `06 // Engineering Spectrum` eyebrow across [section6.ts](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/data/section6.ts#L82) and [scroll-morph-hero.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/scroll-morph-hero.tsx#L63-L384), keeping `{n} Disciplines` right-aligned (`justify-end`), and verified `npm run lint` & scoped `tsc` (exit code 0).
 - `2026-12-02T14:30:00+05:30`: Audited secrets & `.gitignore`, added `origin` (`https://github.com/Manojkumar2110/new-portfolio.git`), committed `53` portfolio files on `main` (`96e2d09`), and pushed `origin/main` cleanly (exit code 0).
 - `2026-12-02T14:51:00+05:30`: Generated custom `M` monogram logo via `image-generator` subagent, saved [logo.png](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/public/images/logo.png), [icon.png](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/app/icon.png), [favicon.ico](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/app/favicon.ico), and [apple-icon.png](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/app/apple-icon.png), inspected visuals, and verified `tsc` & `npm run lint` (exit code 0).
+- `2026-12-02T15:16:15+05:30`: Made Section 6 (`ScrollMorphHero`) mobile-responsive in [scroll-morph-hero.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/scroll-morph-hero.tsx) (mobile top copy clearance above ring, compact `10×2` mobile entrance row, proportional mobile circle/arc scaling, and `@media (hover: hover)` touch guard) while leaving desktop layout unchanged, and verified `tsc` & `npm run lint` (exit code 0).
+- `2026-12-02T15:21:00+05:30`: Fixed Section 3 mobile headline-button overlap & vertical card fit in [dish-orbit-carousel.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/dish-orbit-carousel.tsx#L962-L1074) (`display: grid; height: auto` header stack, `clamp()` responsive titles, wrapped action pills, compact mobile card/drawer spacing) and verified `tsc` & `npm run lint` (exit code 0).
+- `2026-12-02T15:25:30+05:30`: Fixed Footer mobile visibility & responsiveness in [motion-footer.tsx](file:///c:/Users/MANOJ%20KUMAR/Desktop/portfolio/src/components/ui/motion-footer.tsx#L162-L645) (unhid `Crafted with ♥` badge, switched mobile curtain to `height: auto`, repositioned `MANOJ.` watermark cleanly above meta bar, and centered wrapped mobile footer row) and verified `tsc` & `npm run lint` (exit code 0).
